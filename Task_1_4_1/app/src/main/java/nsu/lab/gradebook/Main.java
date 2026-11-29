@@ -5,7 +5,15 @@ import nsu.lab.gradebook.studentbook.Book;
 import nsu.lab.gradebook.studentbook.BookRecord;
 import nsu.lab.gradebook.studentbook.ControlType;
 
+/**
+ * Main application entry point for gradebook demonstration.
+ */
 public class Main {
+    /**
+     * Entry point of the application.
+     *
+     * @param args command line arguments
+     */
     public static void main(String[] args) {
 
         Book studentBook = new Book(new Student("Eugene Ustimov", false, 3));

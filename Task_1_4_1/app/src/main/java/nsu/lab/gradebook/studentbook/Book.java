@@ -6,25 +6,54 @@ import java.util.List;
 import java.util.Map;
 import nsu.lab.gradebook.person.Student;
 
+/**
+ * Represents a student's gradebook containing academic records and logic for evaluations.
+ */
 public class Book {
     private final List<BookRecord> grade = new ArrayList<>();
     private final Student student;
     private int totalPlanned = 46;
 
-
+    /**
+     * Constructs a gradebook for a student with default planned subjects count.
+     *
+     * @param student target student
+     */
     public Book(Student student) {
         this.student = student;
     }
 
+    /**
+     * Constructs a gradebook for a student with custom planned subjects count.
+     *
+     * @param student      target student
+     * @param totalPlanned total planned records in curriculum
+     */
     public Book(Student student, int totalPlanned) {
         this.student = student;
         this.totalPlanned = totalPlanned;
     }
 
-    public void addRecord(BookRecord record) {
-        grade.add(record);
+    /**
+     * Adds an academic record to the gradebook.
+     *
+     * @param record record to add
+     * @return true if record's semester is less or equal to student's current semester, false otherwise
+     */
+    public boolean addRecord(BookRecord record) {
+        if (record.semester() <= student.getSemester()) {
+            grade.add(record);
+            return true;
+        }
+        return false;
+
     }
 
+    /**
+     * Computes average grade of all graded records.
+     *
+     * @return average grade or 0 if no graded records exist
+     */
     public float getAverageGrade() {
         float res = 0;
         int count = 0;
@@ -40,6 +69,11 @@ public class Book {
         return res / count;
     }
 
+    /**
+     * Checks if student is eligible to transfer from paid to budget status.
+     *
+     * @return true if eligible, false otherwise
+     */
     public boolean canTransferToBudget() {
         if (!student.isOnPaidBasis() || student.getSemester() < 3) {
             return false;
@@ -54,6 +88,11 @@ public class Book {
         return true;
     }
 
+    /**
+     * Checks if student is eligible for a red diploma.
+     *
+     * @return true if eligible, false otherwise
+     */
     public boolean canGetRedDiploma() {
         Map<String, BookRecord> finalGradeOnSubject = new HashMap<>();
         for (var el : grade) {
@@ -83,6 +122,11 @@ public class Book {
         return average >= 0.75;
     }
 
+    /**
+     * Checks if student is eligible for an increased scholarship.
+     *
+     * @return true if eligible, false otherwise
+     */
     public boolean canGetIncreasedScholarship() {
         if (student.isOnPaidBasis() || student.getSemester() < 1) {
             return false;
