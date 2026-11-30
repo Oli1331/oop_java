@@ -9,7 +9,6 @@ package nsu.lab.gradebook.studentbook;
  * @param grade       grade earned
  */
 public record BookRecord(String subject,
-                         int semester,
                          ControlType controlType,
                          int grade) {
 }

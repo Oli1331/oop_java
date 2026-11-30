@@ -6,7 +6,6 @@ package nsu.lab.gradebook.person;
 public class Student {
     private final String name;
     private boolean onPaidBasis;
-    private int semester;
 
     /**
      * Constructs a student instance.
@@ -15,10 +14,9 @@ public class Student {
      * @param paidBasis true if student pays for tuition, false if on budget
      * @param semester  current semester number (1-8)
      */
-    public Student(String name, boolean paidBasis, int semester) {
+    public Student(String name, boolean paidBasis) {
         this.name = name;
         onPaidBasis = paidBasis;
-        this.semester = semester;
     }
 
     /**
@@ -48,24 +46,5 @@ public class Student {
         this.onPaidBasis = onPaidBasis;
     }
 
-    /**
-     * Gets current semester of student.
-     *
-     * @return semester number
-     */
-    public int getSemester() {
-        return semester;
-    }
 
-    /**
-     * Sets current semester of student.
-     *
-     * @param semester semester number (must be 1-8)
-     */
-    public void setSemester(int semester) {
-        if (semester < 1 || semester > 8) {
-            throw new IllegalArgumentException("semester < 1 or semester>8");
-        }
-        this.semester = semester;
-    }
 }

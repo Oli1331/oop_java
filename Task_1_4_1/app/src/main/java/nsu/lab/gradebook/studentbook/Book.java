@@ -1,26 +1,28 @@
 package nsu.lab.gradebook.studentbook;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import nsu.lab.gradebook.person.Student;
 
 /**
  * Represents a student's gradebook containing academic records and logic for evaluations.
  */
 public class Book {
-    private final List<BookRecord> grade = new ArrayList<>();
+    private final Map<Integer, Semester> semesters = new HashMap<>();
     private final Student student;
+    private final int currentSemester;
     private int totalPlanned = 46;
 
     /**
      * Constructs a gradebook for a student with default planned subjects count.
      *
      * @param student target student
+     * @param currentSemester target currentSemester
      */
-    public Book(Student student) {
+    public Book(Student student, int currentSemester) {
         this.student = student;
+        this.currentSemester = currentSemester;
     }
 
     /**
@@ -28,10 +30,13 @@ public class Book {
      *
      * @param student      target student
      * @param totalPlanned total planned records in curriculum
+     * @param currentSemester target currentSemester
      */
-    public Book(Student student, int totalPlanned) {
+    public Book(Student student, int currentSemester, int totalPlanned) {
         this.student = student;
         this.totalPlanned = totalPlanned;
+        this.currentSemester = currentSemester;
+
     }
 
     /**
@@ -40,13 +45,15 @@ public class Book {
      * @param record record to add
      * @return true if record's semester is less or equal to student's current semester, false otherwise
      */
-    public boolean addRecord(BookRecord record) {
-        if (record.semester() <= student.getSemester()) {
-            grade.add(record);
-            return true;
+    public boolean addRecord(int numSemester, BookRecord record) {
+        if (numSemester <= currentSemester && numSemester > 0) {
+            Semester sem = semesters.get(numSemester - 1);
+            if (Objects.isNull(sem)) {
+                sem = new Semester(numSemester - 1);
+            }
+            sem.addRecord(record);
         }
         return false;
-
     }
 
     /**
@@ -57,10 +64,13 @@ public class Book {
     public float getAverageGrade() {
         float res = 0;
         int count = 0;
-        for (var el : grade) {
-            if (el.controlType().isGraded()) {
-                res += el.grade();
-                count++;
+        for (var s : semesters.values()) {
+            for (var sub : s.getRecords()) {
+
+                if (sub.controlType().isGraded()) {
+                    res += sub.grade();
+                    count++;
+                }
             }
         }
         if (count == 0) {
@@ -75,7 +85,7 @@ public class Book {
      * @return true if eligible, false otherwise
      */
     public boolean canTransferToBudget() {
-        if (!student.isOnPaidBasis() || student.getSemester() < 3) {
+        if (!student.isOnPaidBasis() || currentSemester < 3) {
             return false;
         }
         for (var el : grade) {
