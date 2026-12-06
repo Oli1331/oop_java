@@ -19,6 +19,7 @@ public class Semester {
         return number;
     }
 
+
     public void addRecord(BookRecord record) {
         if (record == null) {
             throw new NullPointerException("Record can't be null");
@@ -49,25 +50,5 @@ public class Semester {
             }
         }
         return true;
-    }
-
-    public int getGradedSum() {
-        int sum = 0;
-        for (var record : records) {
-            if (record.controlType().isGraded()) {
-                sum += record.grade();
-            }
-        }
-        return sum;
-    }
-
-    public int getGradedCount() {
-        int count = 0;
-        for (var record : records) {
-            if (record.controlType().isGraded()) {
-                count++;
-            }
-        }
-        return count;
     }
 }

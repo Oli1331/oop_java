@@ -1,8 +1,10 @@
 package nsu.lab.gradebook.studentbook;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import nsu.lab.gradebook.person.Student;
 
 /**
@@ -11,7 +13,12 @@ import nsu.lab.gradebook.person.Student;
 public class Book {
     private final Map<Integer, Semester> semesters = new HashMap<>();
     private final Student student;
-    private final int currentSemester;
+
+    private int currentSemester;
+
+    public int getCurrentSemester() {
+        return currentSemester;
+    }
     private int totalPlanned = 46;
 
     /**
@@ -22,6 +29,18 @@ public class Book {
      */
     public Book(Student student, int currentSemester) {
         this.student = student;
+        this.currentSemester = currentSemester;
+    }
+
+    /**
+     * Set semestr for a student with check.
+     *
+     * @param currentSemester target currentSemester
+     */
+    public void setCurrentSemester(int currentSemester) {
+        if (currentSemester < 1 || currentSemester > 8) {
+            throw new IllegalArgumentException("semester < 1 or semester>8");
+        }
         this.currentSemester = currentSemester;
     }
 
@@ -46,14 +65,12 @@ public class Book {
      * @return true if record's semester is less or equal to student's current semester, false otherwise
      */
     public boolean addRecord(int numSemester, BookRecord record) {
-        if (numSemester <= currentSemester && numSemester > 0) {
-            Semester sem = semesters.get(numSemester - 1);
-            if (Objects.isNull(sem)) {
-                sem = new Semester(numSemester - 1);
-            }
-            sem.addRecord(record);
+        if (numSemester <= 0 || numSemester > currentSemester) {
+            return false;
         }
-        return false;
+        Semester sem = semesters.computeIfAbsent(numSemester, Semester::new);
+        sem.addRecord(record);
+        return true;
     }
 
     /**
@@ -88,12 +105,10 @@ public class Book {
         if (!student.isOnPaidBasis() || currentSemester < 3) {
             return false;
         }
-        for (var el : grade) {
-            if (el.controlType() == ControlType.EXAM && el.semester() >= (student.getSemester() - 2)) {
-                if (el.grade() <= 3) {
-                    return false;
-                }
-            }
+        for (int i = currentSemester - 2; i < currentSemester; i++) {
+           if(!semesters.get(i).hasNoExamThrees()){
+               return false;
+           }
         }
         return true;
     }
@@ -104,33 +119,45 @@ public class Book {
      * @return true if eligible, false otherwise
      */
     public boolean canGetRedDiploma() {
-        Map<String, BookRecord> finalGradeOnSubject = new HashMap<>();
-        for (var el : grade) {
-            BookRecord lastGrade = finalGradeOnSubject.getOrDefault(el.subject(), el);
-            if (lastGrade.semester() <= el.semester() && el.controlType().isDiplomaIncluded()) {
-                finalGradeOnSubject.put(el.subject(), el);
-            }
-            if (el.controlType() == ControlType.THESIS_DEFENSE && el.grade() < 5) {
-                return false;
-            }
-        }
-        if (finalGradeOnSubject.isEmpty()) {
-            return true;
-        }
-        int countGreatFinalGrade = 0;
-        for (var el : finalGradeOnSubject.entrySet()) {
-            if (el.getValue().grade() < 4) {
-                return false;
-            }
-            if (el.getValue().grade() == 5) {
-                countGreatFinalGrade++;
+        Map<String, BookRecord> finalGrades = new HashMap<>();
+        List<Integer> sortedSemesters = new ArrayList<>(semesters.keySet());
+        Collections.sort(sortedSemesters);
+
+        for (int semesterNumber : sortedSemesters) {
+            Semester semester = semesters.get(semesterNumber);
+            for (BookRecord record : semester.getRecords()) {
+                if (record.controlType() == ControlType.THESIS_DEFENSE && record.grade() < 5) {
+                    return false;
+                }
+                if (!record.controlType().isDiplomaIncluded()) {
+                    continue;
+                }
+                finalGrades.put(record.subject(), record);
             }
         }
 
-        float average =
-                (float) (countGreatFinalGrade + totalPlanned - finalGradeOnSubject.size()) / totalPlanned;
-        return average >= 0.75;
+        int excellentCount = 0;
+        for (BookRecord record : finalGrades.values()) {
+            if (record.grade() < 4) {
+                return false;
+            }
+            if (record.grade() == 5) {
+                excellentCount++;
+            }
+        }
+
+        int completed = finalGrades.size();
+        int remaining = Math.max(0, totalPlanned - completed);
+        int total = completed + remaining;
+
+        if (total == 0) {
+            return true;
+        }
+
+        double maxPossibleExcellentRatio = (double) (excellentCount + remaining) / total;
+        return maxPossibleExcellentRatio >= 0.75;
     }
+
 
     /**
      * Checks if student is eligible for an increased scholarship.
@@ -138,29 +165,13 @@ public class Book {
      * @return true if eligible, false otherwise
      */
     public boolean canGetIncreasedScholarship() {
-        if (student.isOnPaidBasis() || student.getSemester() < 1) {
+        if (student.isOnPaidBasis() || currentSemester < 2) {
             return false;
         }
-        for (var el : grade) {
-            if (el.semester() == (student.getSemester() - 1)
-                    && ((el.controlType().isGraded() && el.grade() < 5)
-                    || (!el.controlType().isGraded() && el.grade() > 0))) {
-                return false;
-            }
+        Semester previousSemester = semesters.get(currentSemester - 1);
+        if (previousSemester == null) {
+            return false;
         }
-        return true;
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder res = new StringBuilder();
-        res.append(student.getName()).append("\n===\n");
-        for (var el : grade) {
-            res.append("Subject: ").append(el.subject())
-                    .append("\nControl Type: ").append(el.controlType())
-                    .append("\nGrade: ").append(el.grade())
-                    .append("\n---\n");
-        }
-        return res.toString();
+        return previousSemester.isAllExcellent();
     }
 }
