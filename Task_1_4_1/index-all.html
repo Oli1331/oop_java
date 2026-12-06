@@ -52,9 +52,13 @@ loadScripts(document, 'script');</script>
 <a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
-<dt><a href="nsu/lab/gradebook/studentbook/Book.html#addRecord(nsu.lab.gradebook.studentbook.BookRecord)" class="member-name-link">addRecord(BookRecord)</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Book.html" title="class in nsu.lab.gradebook.studentbook">Book</a></dt>
+<dt><a href="nsu/lab/gradebook/studentbook/Book.html#addRecord(int,nsu.lab.gradebook.studentbook.BookRecord)" class="member-name-link">addRecord(int, BookRecord)</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Book.html" title="class in nsu.lab.gradebook.studentbook">Book</a></dt>
 <dd>
-<div class="block">Adds an academic record to the gradebook.</div>
+<div class="block">Adds an academic record to the specified semester.</div>
+</dd>
+<dt><a href="nsu/lab/gradebook/studentbook/Semester.html#addRecord(nsu.lab.gradebook.studentbook.BookRecord)" class="member-name-link">addRecord(BookRecord)</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Semester.html" title="class in nsu.lab.gradebook.studentbook">Semester</a></dt>
+<dd>
+<div class="block">Adds an academic record to the semester.</div>
 </dd>
 <dt><a href="nsu/lab/gradebook/studentbook/ControlType.html#ASSIGNMENT" class="member-name-link">ASSIGNMENT</a> - Enum constant in enum class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/ControlType.html" title="enum class in nsu.lab.gradebook.studentbook">ControlType</a></dt>
 <dd>
@@ -67,11 +71,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Represents a student's gradebook containing academic records and logic for evaluations.</div>
 </dd>
-<dt><a href="nsu/lab/gradebook/studentbook/Book.html#%3Cinit%3E(nsu.lab.gradebook.person.Student)" class="member-name-link">Book(Student)</a> - Constructor for class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Book.html" title="class in nsu.lab.gradebook.studentbook">Book</a></dt>
+<dt><a href="nsu/lab/gradebook/studentbook/Book.html#%3Cinit%3E(nsu.lab.gradebook.person.Student,int)" class="member-name-link">Book(Student, int)</a> - Constructor for class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Book.html" title="class in nsu.lab.gradebook.studentbook">Book</a></dt>
 <dd>
 <div class="block">Constructs a gradebook for a student with default planned subjects count.</div>
 </dd>
-<dt><a href="nsu/lab/gradebook/studentbook/Book.html#%3Cinit%3E(nsu.lab.gradebook.person.Student,int)" class="member-name-link">Book(Student, int)</a> - Constructor for class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Book.html" title="class in nsu.lab.gradebook.studentbook">Book</a></dt>
+<dt><a href="nsu/lab/gradebook/studentbook/Book.html#%3Cinit%3E(nsu.lab.gradebook.person.Student,int,int)" class="member-name-link">Book(Student, int, int)</a> - Constructor for class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Book.html" title="class in nsu.lab.gradebook.studentbook">Book</a></dt>
 <dd>
 <div class="block">Constructs a gradebook for a student with custom planned subjects count.</div>
 </dd>
@@ -79,7 +83,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Represents an academic record in a student gradebook.</div>
 </dd>
-<dt><a href="nsu/lab/gradebook/studentbook/BookRecord.html#%3Cinit%3E(java.lang.String,int,nsu.lab.gradebook.studentbook.ControlType,int)" class="member-name-link">BookRecord(String, int, ControlType, int)</a> - Constructor for record class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a></dt>
+<dt><a href="nsu/lab/gradebook/studentbook/BookRecord.html#%3Cinit%3E(java.lang.String,nsu.lab.gradebook.studentbook.ControlType,int)" class="member-name-link">BookRecord(String, ControlType, int)</a> - Constructor for record class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a></dt>
 <dd>
 <div class="block">Creates an instance of a <code>BookRecord</code> record class.</div>
 </dd>
@@ -143,13 +147,21 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Computes average grade of all graded records.</div>
 </dd>
+<dt><a href="nsu/lab/gradebook/studentbook/Book.html#getCurrentSemester()" class="member-name-link">getCurrentSemester()</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Book.html" title="class in nsu.lab.gradebook.studentbook">Book</a></dt>
+<dd>
+<div class="block">Gets current semester number.</div>
+</dd>
 <dt><a href="nsu/lab/gradebook/person/Student.html#getName()" class="member-name-link">getName()</a> - Method in class nsu.lab.gradebook.person.<a href="nsu/lab/gradebook/person/Student.html" title="class in nsu.lab.gradebook.person">Student</a></dt>
 <dd>
 <div class="block">Gets student's name.</div>
 </dd>
-<dt><a href="nsu/lab/gradebook/person/Student.html#getSemester()" class="member-name-link">getSemester()</a> - Method in class nsu.lab.gradebook.person.<a href="nsu/lab/gradebook/person/Student.html" title="class in nsu.lab.gradebook.person">Student</a></dt>
+<dt><a href="nsu/lab/gradebook/studentbook/Semester.html#getNumber()" class="member-name-link">getNumber()</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Semester.html" title="class in nsu.lab.gradebook.studentbook">Semester</a></dt>
 <dd>
-<div class="block">Gets current semester of student.</div>
+<div class="block">Gets the semester number.</div>
+</dd>
+<dt><a href="nsu/lab/gradebook/studentbook/Semester.html#getRecords()" class="member-name-link">getRecords()</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Semester.html" title="class in nsu.lab.gradebook.studentbook">Semester</a></dt>
+<dd>
+<div class="block">Gets unmodifiable list of records in this semester.</div>
 </dd>
 <dt><a href="nsu/lab/gradebook/studentbook/BookRecord.html#grade()" class="member-name-link">grade()</a> - Method in record class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a></dt>
 <dd>
@@ -162,12 +174,20 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
 </dd>
+<dt><a href="nsu/lab/gradebook/studentbook/Semester.html#hasNoExamThrees()" class="member-name-link">hasNoExamThrees()</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Semester.html" title="class in nsu.lab.gradebook.studentbook">Semester</a></dt>
+<dd>
+<div class="block">Checks if there are no grades equal to 3 or lower for exams.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:I">I</h2>
 <dl class="index">
 <dt><a href="nsu/lab/gradebook/studentbook/ControlType.html#INTERNSHIP_DEFENSE" class="member-name-link">INTERNSHIP_DEFENSE</a> - Enum constant in enum class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/ControlType.html" title="enum class in nsu.lab.gradebook.studentbook">ControlType</a></dt>
 <dd>
 <div class="block">Internship defense control type.</div>
+</dd>
+<dt><a href="nsu/lab/gradebook/studentbook/Semester.html#isAllExcellent()" class="member-name-link">isAllExcellent()</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Semester.html" title="class in nsu.lab.gradebook.studentbook">Semester</a></dt>
+<dd>
+<div class="block">Checks if all graded records in this semester have excellent grade (5).</div>
 </dd>
 <dt><a href="nsu/lab/gradebook/studentbook/ControlType.html#isDiplomaIncluded()" class="member-name-link">isDiplomaIncluded()</a> - Method in enum class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/ControlType.html" title="enum class in nsu.lab.gradebook.studentbook">ControlType</a></dt>
 <dd>
@@ -206,23 +226,27 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:S">S</h2>
 <dl class="index">
-<dt><a href="nsu/lab/gradebook/studentbook/BookRecord.html#semester()" class="member-name-link">semester()</a> - Method in record class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a></dt>
+<dt><a href="nsu/lab/gradebook/studentbook/Semester.html" class="type-name-link" title="class in nsu.lab.gradebook.studentbook">Semester</a> - Class in <a href="nsu/lab/gradebook/studentbook/package-summary.html">nsu.lab.gradebook.studentbook</a></dt>
 <dd>
-<div class="block">Returns the value of the <a href="./nsu/lab/gradebook/studentbook/BookRecord.html#param-semester"><code>semester</code></a> record component.</div>
+<div class="block">Represents a semester with academic records.</div>
+</dd>
+<dt><a href="nsu/lab/gradebook/studentbook/Semester.html#%3Cinit%3E(int)" class="member-name-link">Semester(int)</a> - Constructor for class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Semester.html" title="class in nsu.lab.gradebook.studentbook">Semester</a></dt>
+<dd>
+<div class="block">Constructs a semester.</div>
+</dd>
+<dt><a href="nsu/lab/gradebook/studentbook/Book.html#setCurrentSemester(int)" class="member-name-link">setCurrentSemester(int)</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Book.html" title="class in nsu.lab.gradebook.studentbook">Book</a></dt>
+<dd>
+<div class="block">Sets current semester for a student with validation.</div>
 </dd>
 <dt><a href="nsu/lab/gradebook/person/Student.html#setOnPaidBasis(boolean)" class="member-name-link">setOnPaidBasis(boolean)</a> - Method in class nsu.lab.gradebook.person.<a href="nsu/lab/gradebook/person/Student.html" title="class in nsu.lab.gradebook.person">Student</a></dt>
 <dd>
 <div class="block">Sets whether student is on paid basis.</div>
 </dd>
-<dt><a href="nsu/lab/gradebook/person/Student.html#setSemester(int)" class="member-name-link">setSemester(int)</a> - Method in class nsu.lab.gradebook.person.<a href="nsu/lab/gradebook/person/Student.html" title="class in nsu.lab.gradebook.person">Student</a></dt>
-<dd>
-<div class="block">Sets current semester of student.</div>
-</dd>
 <dt><a href="nsu/lab/gradebook/person/Student.html" class="type-name-link" title="class in nsu.lab.gradebook.person">Student</a> - Class in <a href="nsu/lab/gradebook/person/package-summary.html">nsu.lab.gradebook.person</a></dt>
 <dd>
 <div class="block">Represents a student with name, study payment basis, and current semester.</div>
 </dd>
-<dt><a href="nsu/lab/gradebook/person/Student.html#%3Cinit%3E(java.lang.String,boolean,int)" class="member-name-link">Student(String, boolean, int)</a> - Constructor for class nsu.lab.gradebook.person.<a href="nsu/lab/gradebook/person/Student.html" title="class in nsu.lab.gradebook.person">Student</a></dt>
+<dt><a href="nsu/lab/gradebook/person/Student.html#%3Cinit%3E(java.lang.String,boolean)" class="member-name-link">Student(String, boolean)</a> - Constructor for class nsu.lab.gradebook.person.<a href="nsu/lab/gradebook/person/Student.html" title="class in nsu.lab.gradebook.person">Student</a></dt>
 <dd>
 <div class="block">Constructs a student instance.</div>
 </dd>
@@ -237,8 +261,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Thesis defense control type.</div>
 </dd>
-<dt><a href="nsu/lab/gradebook/studentbook/Book.html#toString()" class="member-name-link">toString()</a> - Method in class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/Book.html" title="class in nsu.lab.gradebook.studentbook">Book</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="nsu/lab/gradebook/studentbook/BookRecord.html#toString()" class="member-name-link">toString()</a> - Method in record class nsu.lab.gradebook.studentbook.<a href="nsu/lab/gradebook/studentbook/BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a></dt>
 <dd>
 <div class="block">Returns a string representation of this record class.</div>
