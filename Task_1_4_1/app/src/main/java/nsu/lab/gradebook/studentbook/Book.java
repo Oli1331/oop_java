@@ -13,19 +13,14 @@ import nsu.lab.gradebook.person.Student;
 public class Book {
     private final Map<Integer, Semester> semesters = new HashMap<>();
     private final Student student;
-
     private int currentSemester;
-
-    public int getCurrentSemester() {
-        return currentSemester;
-    }
     private int totalPlanned = 46;
 
     /**
      * Constructs a gradebook for a student with default planned subjects count.
      *
-     * @param student target student
-     * @param currentSemester target currentSemester
+     * @param student         target student
+     * @param currentSemester target current semester
      */
     public Book(Student student, int currentSemester) {
         this.student = student;
@@ -33,7 +28,16 @@ public class Book {
     }
 
     /**
-     * Set semestr for a student with check.
+     * Gets current semester number.
+     *
+     * @return current semester number
+     */
+    public int getCurrentSemester() {
+        return currentSemester;
+    }
+
+    /**
+     * Sets current semester for a student with validation.
      *
      * @param currentSemester target currentSemester
      */
@@ -55,14 +59,14 @@ public class Book {
         this.student = student;
         this.totalPlanned = totalPlanned;
         this.currentSemester = currentSemester;
-
     }
 
     /**
-     * Adds an academic record to the gradebook.
+     * Adds an academic record to the specified semester.
      *
-     * @param record record to add
-     * @return true if record's semester is less or equal to student's current semester, false otherwise
+     * @param numSemester semester number
+     * @param record      record to add
+     * @return true if added successfully, false if semester is invalid
      */
     public boolean addRecord(int numSemester, BookRecord record) {
         if (numSemester <= 0 || numSemester > currentSemester) {
@@ -106,9 +110,9 @@ public class Book {
             return false;
         }
         for (int i = currentSemester - 2; i < currentSemester; i++) {
-           if(!semesters.get(i).hasNoExamThrees()){
-               return false;
-           }
+            if (!semesters.get(i).hasNoExamThrees()) {
+                return false;
+            }
         }
         return true;
     }

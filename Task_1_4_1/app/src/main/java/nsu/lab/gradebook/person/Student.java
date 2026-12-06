@@ -12,7 +12,6 @@ public class Student {
      *
      * @param name      student's full name
      * @param paidBasis true if student pays for tuition, false if on budget
-     * @param semester  current semester number (1-8)
      */
     public Student(String name, boolean paidBasis) {
         this.name = name;
@@ -45,6 +44,4 @@ public class Student {
     public void setOnPaidBasis(boolean onPaidBasis) {
         this.onPaidBasis = onPaidBasis;
     }
-
-
 }
