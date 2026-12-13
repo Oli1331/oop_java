@@ -1,30 +1,50 @@
 package nsu.lab.gradebook.studentbook;
 
-import java.util.ArrayList;
-import java.util.Collections;
+import java.time.LocalDate;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.TreeMap;
 import nsu.lab.gradebook.person.Student;
+import nsu.lab.gradebook.studentbook.subject.Attempt;
+import nsu.lab.gradebook.studentbook.subject.Subject;
+import nsu.lab.gradebook.studentbook.subject.SubjectKey;
 
 /**
- * Represents a student's gradebook containing academic records and logic for evaluations.
+ * Represents a student's gradebook containing semesters and evaluation logic.
  */
 public class Book {
-    private final Map<Integer, Semester> semesters = new HashMap<>();
+    private static final int DEFAULT_TOTAL_PLANNED = 46;
+
+    private final Map<Integer, Semester> semesters = new TreeMap<>();
     private final Student student;
     private int currentSemester;
-    private int totalPlanned = 46;
+    private final int totalPlanned;
 
     /**
      * Constructs a gradebook for a student with default planned subjects count.
      *
      * @param student         target student
-     * @param currentSemester target current semester
+     * @param currentSemester target current semester (1-8)
      */
     public Book(Student student, int currentSemester) {
-        this.student = student;
-        this.currentSemester = currentSemester;
+        this(student, currentSemester, DEFAULT_TOTAL_PLANNED);
+    }
+
+    /**
+     * Constructs a gradebook for a student with custom planned subjects count.
+     *
+     * @param student         target student
+     * @param currentSemester target current semester (1-8)
+     * @param totalPlanned    total planned diploma subjects in curriculum
+     */
+    public Book(Student student, int currentSemester, int totalPlanned) {
+        this.student = Objects.requireNonNull(student, "Student can't be null");
+        if (totalPlanned < 0) {
+            throw new IllegalArgumentException("totalPlanned must be non-negative");
+        }
+        this.totalPlanned = totalPlanned;
+        setCurrentSemester(currentSemester);
     }
 
     /**
@@ -39,65 +59,90 @@ public class Book {
     /**
      * Sets current semester for a student with validation.
      *
-     * @param currentSemester target currentSemester
+     * @param currentSemester target current semester (1-8)
      */
     public void setCurrentSemester(int currentSemester) {
         if (currentSemester < 1 || currentSemester > 8) {
-            throw new IllegalArgumentException("semester < 1 or semester>8");
+            throw new IllegalArgumentException("Semester must be between 1 and 8");
         }
         this.currentSemester = currentSemester;
     }
 
     /**
-     * Constructs a gradebook for a student with custom planned subjects count.
-     *
-     * @param student      target student
-     * @param totalPlanned total planned records in curriculum
-     * @param currentSemester target currentSemester
-     */
-    public Book(Student student, int currentSemester, int totalPlanned) {
-        this.student = student;
-        this.totalPlanned = totalPlanned;
-        this.currentSemester = currentSemester;
-    }
-
-    /**
-     * Adds an academic record to the specified semester.
+     * Adds an attempt for a subject to the specified semester.
      *
      * @param numSemester semester number
-     * @param record      record to add
-     * @return true if added successfully, false if semester is invalid
+     * @param key         subject identifier (control type + name)
+     * @param attempt     attempt with date and grade
+     * @return true if added successfully, false if semester is out of valid range
      */
-    public boolean addRecord(int numSemester, BookRecord record) {
+    public boolean addAttempt(int numSemester, SubjectKey key, Attempt attempt) {
+        Objects.requireNonNull(key, "SubjectKey can't be null");
+        Objects.requireNonNull(attempt, "Attempt can't be null");
         if (numSemester <= 0 || numSemester > currentSemester) {
             return false;
         }
-        Semester sem = semesters.computeIfAbsent(numSemester, Semester::new);
-        sem.addRecord(record);
+        Semester semester = semesters.computeIfAbsent(numSemester, Semester::new);
+        semester.addAttempt(key, attempt);
         return true;
     }
 
     /**
-     * Computes average grade of all graded records.
+     * Convenience overload to add an attempt by raw parameters.
      *
-     * @return average grade or 0 if no graded records exist
+     * @param numSemester semester number
+     * @param subjectName subject name
+     * @param controlType control type
+     * @param grade       received grade
+     * @param date        date of the attempt
+     * @return true if added successfully, false if semester is out of valid range
+     */
+    public boolean addAttempt(
+            int numSemester,
+            String subjectName,
+            ControlType controlType,
+            int grade,
+            LocalDate date
+    ) {
+        return addAttempt(
+                numSemester,
+                new SubjectKey(controlType, subjectName),
+                new Attempt(date, grade)
+        );
+    }
+
+    /**
+     * Finds a subject in the specified semester.
+     *
+     * @param numSemester semester number
+     * @param key         subject identifier
+     * @return subject if present, or null if not found
+     */
+    public Subject getSubject(int numSemester, SubjectKey key) {
+        Semester semester = semesters.get(numSemester);
+        if (semester == null) {
+            return null;
+        }
+        return semester.getSubject(key);
+    }
+
+    /**
+     * Computes average grade of all passed graded subjects using their last positive attempts.
+     *
+     * @return average grade or 0 if no passed graded subjects exist
      */
     public float getAverageGrade() {
-        float res = 0;
+        int sum = 0;
         int count = 0;
-        for (var s : semesters.values()) {
-            for (var sub : s.getRecords()) {
-
-                if (sub.controlType().isGraded()) {
-                    res += sub.grade();
-                    count++;
-                }
-            }
+        for (Semester semester : semesters.values()) {
+            Semester.GradeStats stats = semester.getGradeStats();
+            sum += stats.sum();
+            count += stats.count();
         }
         if (count == 0) {
             return 0;
         }
-        return res / count;
+        return (float) sum / count;
     }
 
     /**
@@ -110,7 +155,8 @@ public class Book {
             return false;
         }
         for (int i = currentSemester - 2; i < currentSemester; i++) {
-            if (!semesters.get(i).hasNoExamThrees()) {
+            Semester semester = semesters.get(i);
+            if (semester == null || !semester.hasNoExamThrees()) {
                 return false;
             }
         }
@@ -123,29 +169,21 @@ public class Book {
      * @return true if eligible, false otherwise
      */
     public boolean canGetRedDiploma() {
-        Map<String, BookRecord> finalGrades = new HashMap<>();
-        List<Integer> sortedSemesters = new ArrayList<>(semesters.keySet());
-        Collections.sort(sortedSemesters);
+        Map<String, Integer> finalGrades = new HashMap<>();
 
-        for (int semesterNumber : sortedSemesters) {
-            Semester semester = semesters.get(semesterNumber);
-            for (BookRecord record : semester.getRecords()) {
-                if (record.controlType() == ControlType.THESIS_DEFENSE && record.grade() < 5) {
-                    return false;
-                }
-                if (!record.controlType().isDiplomaIncluded()) {
-                    continue;
-                }
-                finalGrades.put(record.subject(), record);
+        for (Semester semester : semesters.values()) {
+            if (semester.hasNonExcellentThesis()) {
+                return false;
             }
+            finalGrades.putAll(semester.getDiplomaGrades());
         }
 
         int excellentCount = 0;
-        for (BookRecord record : finalGrades.values()) {
-            if (record.grade() < 4) {
+        for (int grade : finalGrades.values()) {
+            if (grade < 4) {
                 return false;
             }
-            if (record.grade() == 5) {
+            if (grade == 5) {
                 excellentCount++;
             }
         }
@@ -162,7 +200,6 @@ public class Book {
         return maxPossibleExcellentRatio >= 0.75;
     }
 
-
     /**
      * Checks if student is eligible for an increased scholarship.
      *
@@ -173,9 +210,6 @@ public class Book {
             return false;
         }
         Semester previousSemester = semesters.get(currentSemester - 1);
-        if (previousSemester == null) {
-            return false;
-        }
-        return previousSemester.isAllExcellent();
+        return previousSemester != null && previousSemester.isAllExcellent();
     }
 }
