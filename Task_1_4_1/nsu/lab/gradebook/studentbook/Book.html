@@ -91,7 +91,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Book</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Represents a student's gradebook containing academic records and logic for evaluations.</div>
+<div class="block">Represents a student's gradebook containing semesters and evaluation logic.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -129,35 +129,51 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addRecord(int,nsu.lab.gradebook.studentbook.BookRecord)" class="member-name-link">addRecord</a><wbr>(int&nbsp;numSemester,
- <a href="BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a>&nbsp;record)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addAttempt(int,java.lang.String,nsu.lab.gradebook.studentbook.ControlType,int,java.time.LocalDate)" class="member-name-link">addAttempt</a><wbr>(int&nbsp;numSemester,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subjectName,
+ <a href="ControlType.html" title="enum class in nsu.lab.gradebook.studentbook">ControlType</a>&nbsp;controlType,
+ int&nbsp;grade,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;date)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds an academic record to the specified semester.</div>
+<div class="block">Convenience overload to add an attempt by raw parameters.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetIncreasedScholarship()" class="member-name-link">canGetIncreasedScholarship</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addAttempt(int,nsu.lab.gradebook.studentbook.subject.SubjectKey,nsu.lab.gradebook.studentbook.subject.Attempt)" class="member-name-link">addAttempt</a><wbr>(int&nbsp;numSemester,
+ <a href="subject/SubjectKey.html" title="class in nsu.lab.gradebook.studentbook.subject">SubjectKey</a>&nbsp;key,
+ <a href="subject/Attempt.html" title="class in nsu.lab.gradebook.studentbook.subject">Attempt</a>&nbsp;attempt)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks if student is eligible for an increased scholarship.</div>
+<div class="block">Adds an attempt for a subject to the specified semester.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetRedDiploma()" class="member-name-link">canGetRedDiploma</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetIncreasedScholarship()" class="member-name-link">canGetIncreasedScholarship</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks if student is eligible for a red diploma.</div>
+<div class="block">Checks if student is eligible for an increased scholarship.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canTransferToBudget()" class="member-name-link">canTransferToBudget</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canGetRedDiploma()" class="member-name-link">canGetRedDiploma</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks if student is eligible for a red diploma.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canTransferToBudget()" class="member-name-link">canTransferToBudget</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Checks if student is eligible to transfer from paid to budget status.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAverageGrade()" class="member-name-link">getAverageGrade</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Computes average grade of all graded records.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentSemester()" class="member-name-link">getCurrentSemester</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAverageGrade()" class="member-name-link">getAverageGrade</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Computes average grade of all passed graded subjects using their last positive attempts.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentSemester()" class="member-name-link">getCurrentSemester</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets current semester number.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="subject/Subject.html" title="class in nsu.lab.gradebook.studentbook.subject">Subject</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSubject(int,nsu.lab.gradebook.studentbook.subject.SubjectKey)" class="member-name-link">getSubject</a><wbr>(int&nbsp;numSemester,
+ <a href="subject/SubjectKey.html" title="class in nsu.lab.gradebook.studentbook.subject">SubjectKey</a>&nbsp;key)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Finds a subject in the specified semester.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentSemester(int)" class="member-name-link">setCurrentSemester</a><wbr>(int&nbsp;currentSemester)</code></div>
@@ -190,7 +206,7 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>student</code> - target student</dd>
-<dd><code>currentSemester</code> - target current semester</dd>
+<dd><code>currentSemester</code> - target current semester (1-8)</dd>
 </dl>
 </section>
 </li>
@@ -204,8 +220,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>student</code> - target student</dd>
-<dd><code>currentSemester</code> - target currentSemester</dd>
-<dd><code>totalPlanned</code> - total planned records in curriculum</dd>
+<dd><code>currentSemester</code> - target current semester (1-8)</dd>
+<dd><code>totalPlanned</code> - total planned diploma subjects in curriculum</dd>
 </dl>
 </section>
 </li>
@@ -235,22 +251,60 @@ loadScripts(document, 'script');</script>
 <div class="block">Sets current semester for a student with validation.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>currentSemester</code> - target currentSemester</dd>
+<dd><code>currentSemester</code> - target current semester (1-8)</dd>
 </dl>
 </section>
 </li>
 <li>
-<section class="detail" id="addRecord(int,nsu.lab.gradebook.studentbook.BookRecord)">
-<h3>addRecord</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">addRecord</span><wbr><span class="parameters">(int&nbsp;numSemester,
- <a href="BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a>&nbsp;record)</span></div>
-<div class="block">Adds an academic record to the specified semester.</div>
+<section class="detail" id="addAttempt(int,nsu.lab.gradebook.studentbook.subject.SubjectKey,nsu.lab.gradebook.studentbook.subject.Attempt)">
+<h3>addAttempt</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">addAttempt</span><wbr><span class="parameters">(int&nbsp;numSemester,
+ <a href="subject/SubjectKey.html" title="class in nsu.lab.gradebook.studentbook.subject">SubjectKey</a>&nbsp;key,
+ <a href="subject/Attempt.html" title="class in nsu.lab.gradebook.studentbook.subject">Attempt</a>&nbsp;attempt)</span></div>
+<div class="block">Adds an attempt for a subject to the specified semester.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>numSemester</code> - semester number</dd>
-<dd><code>record</code> - record to add</dd>
+<dd><code>key</code> - subject identifier (control type + name)</dd>
+<dd><code>attempt</code> - attempt with date and grade</dd>
 <dt>Returns:</dt>
-<dd>true if added successfully, false if semester is invalid</dd>
+<dd>true if added successfully, false if semester is out of valid range</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="addAttempt(int,java.lang.String,nsu.lab.gradebook.studentbook.ControlType,int,java.time.LocalDate)">
+<h3>addAttempt</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">addAttempt</span><wbr><span class="parameters">(int&nbsp;numSemester,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subjectName,
+ <a href="ControlType.html" title="enum class in nsu.lab.gradebook.studentbook">ControlType</a>&nbsp;controlType,
+ int&nbsp;grade,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;date)</span></div>
+<div class="block">Convenience overload to add an attempt by raw parameters.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>numSemester</code> - semester number</dd>
+<dd><code>subjectName</code> - subject name</dd>
+<dd><code>controlType</code> - control type</dd>
+<dd><code>grade</code> - received grade</dd>
+<dd><code>date</code> - date of the attempt</dd>
+<dt>Returns:</dt>
+<dd>true if added successfully, false if semester is out of valid range</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getSubject(int,nsu.lab.gradebook.studentbook.subject.SubjectKey)">
+<h3>getSubject</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="subject/Subject.html" title="class in nsu.lab.gradebook.studentbook.subject">Subject</a></span>&nbsp;<span class="element-name">getSubject</span><wbr><span class="parameters">(int&nbsp;numSemester,
+ <a href="subject/SubjectKey.html" title="class in nsu.lab.gradebook.studentbook.subject">SubjectKey</a>&nbsp;key)</span></div>
+<div class="block">Finds a subject in the specified semester.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>numSemester</code> - semester number</dd>
+<dd><code>key</code> - subject identifier</dd>
+<dt>Returns:</dt>
+<dd>subject if present, or null if not found</dd>
 </dl>
 </section>
 </li>
@@ -258,10 +312,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getAverageGrade()">
 <h3>getAverageGrade</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">getAverageGrade</span>()</div>
-<div class="block">Computes average grade of all graded records.</div>
+<div class="block">Computes average grade of all passed graded subjects using their last positive attempts.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>average grade or 0 if no graded records exist</dd>
+<dd>average grade or 0 if no passed graded subjects exist</dd>
 </dl>
 </section>
 </li>

@@ -37,7 +37,7 @@ loadScripts(document, 'script');</script>
 <li>
 <p>Summary:</p>
 <ul>
-<li>Nested</li>
+<li><a href="#nested-class-summary">Nested</a></li>
 <li>Field</li>
 <li><a href="#constructor-summary">Constr</a></li>
 <li><a href="#method-summary">Method</a></li>
@@ -57,7 +57,7 @@ loadScripts(document, 'script');</script>
 <div id="navbar-sub-list">
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
-<li>Nested&nbsp;|&nbsp;</li>
+<li><a href="#nested-class-summary">Nested</a>&nbsp;|&nbsp;</li>
 <li>Field&nbsp;|&nbsp;</li>
 <li><a href="#constructor-summary">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
@@ -91,10 +91,27 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Semester</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Represents a semester with academic records.</div>
+<div class="block">Represents a semester with academic subjects and their attempts.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="Semester.GradeStats.html" class="type-name-link" title="class in nsu.lab.gradebook.studentbook">Semester.GradeStats</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Holds sum and count of grades for single-pass average calculation.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -122,29 +139,58 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addRecord(nsu.lab.gradebook.studentbook.BookRecord)" class="member-name-link">addRecord</a><wbr>(<a href="BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a>&nbsp;record)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addAttempt(java.lang.String,nsu.lab.gradebook.studentbook.ControlType,int,java.time.LocalDate)" class="member-name-link">addAttempt</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subjectName,
+ <a href="ControlType.html" title="enum class in nsu.lab.gradebook.studentbook">ControlType</a>&nbsp;controlType,
+ int&nbsp;grade,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;date)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds an academic record to the semester.</div>
+<div class="block">Convenience overload to add an attempt without manually creating key and attempt objects.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNumber()" class="member-name-link">getNumber</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addAttempt(nsu.lab.gradebook.studentbook.subject.SubjectKey,nsu.lab.gradebook.studentbook.subject.Attempt)" class="member-name-link">addAttempt</a><wbr>(<a href="subject/SubjectKey.html" title="class in nsu.lab.gradebook.studentbook.subject">SubjectKey</a>&nbsp;key,
+ <a href="subject/Attempt.html" title="class in nsu.lab.gradebook.studentbook.subject">Attempt</a>&nbsp;attempt)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds an attempt for a subject in this semester (creates the subject if needed).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDiplomaGrades()" class="member-name-link">getDiplomaGrades</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns map of subject names to their last positive grades for diploma-included subjects.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Semester.GradeStats.html" title="class in nsu.lab.gradebook.studentbook">Semester.GradeStats</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGradeStats()" class="member-name-link">getGradeStats</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Collects sum and count of last positive grades for all graded subjects in one pass.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNumber()" class="member-name-link">getNumber</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the semester number.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRecords()" class="member-name-link">getRecords</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="subject/Subject.html" title="class in nsu.lab.gradebook.studentbook.subject">Subject</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSubject(nsu.lab.gradebook.studentbook.subject.SubjectKey)" class="member-name-link">getSubject</a><wbr>(<a href="subject/SubjectKey.html" title="class in nsu.lab.gradebook.studentbook.subject">SubjectKey</a>&nbsp;key)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Finds a subject in this semester by its key.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a><wbr>&lt;<a href="subject/Subject.html" title="class in nsu.lab.gradebook.studentbook.subject">Subject</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSubjects()" class="member-name-link">getSubjects</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets unmodifiable list of records in this semester.</div>
+<div class="block">Gets an unmodifiable collection of subjects in this semester.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNoExamThrees()" class="member-name-link">hasNoExamThrees</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks if there are no grades equal to 3 or lower for exams.</div>
+<div class="block">Checks if all exams in this semester are passed with a grade higher than 3.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAllExcellent()" class="member-name-link">isAllExcellent</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasNonExcellentThesis()" class="member-name-link">hasNonExcellentThesis</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks if all graded records in this semester have excellent grade (5).</div>
+<div class="block">Checks if the thesis defense in this semester was failed or graded below 5.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAllExcellent()" class="member-name-link">isAllExcellent</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks if all subjects in this semester are passed and all graded ones are 5.</div>
 </div>
 </div>
 </div>
@@ -194,24 +240,68 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="addRecord(nsu.lab.gradebook.studentbook.BookRecord)">
-<h3>addRecord</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addRecord</span><wbr><span class="parameters">(<a href="BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a>&nbsp;record)</span></div>
-<div class="block">Adds an academic record to the semester.</div>
+<section class="detail" id="addAttempt(nsu.lab.gradebook.studentbook.subject.SubjectKey,nsu.lab.gradebook.studentbook.subject.Attempt)">
+<h3>addAttempt</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addAttempt</span><wbr><span class="parameters">(<a href="subject/SubjectKey.html" title="class in nsu.lab.gradebook.studentbook.subject">SubjectKey</a>&nbsp;key,
+ <a href="subject/Attempt.html" title="class in nsu.lab.gradebook.studentbook.subject">Attempt</a>&nbsp;attempt)</span></div>
+<div class="block">Adds an attempt for a subject in this semester (creates the subject if needed).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>record</code> - record to add</dd>
+<dd><code>key</code> - subject identifier (control type + name)</dd>
+<dd><code>attempt</code> - attempt with date and grade</dd>
 </dl>
 </section>
 </li>
 <li>
-<section class="detail" id="getRecords()">
-<h3>getRecords</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BookRecord.html" title="class in nsu.lab.gradebook.studentbook">BookRecord</a>&gt;</span>&nbsp;<span class="element-name">getRecords</span>()</div>
-<div class="block">Gets unmodifiable list of records in this semester.</div>
+<section class="detail" id="addAttempt(java.lang.String,nsu.lab.gradebook.studentbook.ControlType,int,java.time.LocalDate)">
+<h3>addAttempt</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addAttempt</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subjectName,
+ <a href="ControlType.html" title="enum class in nsu.lab.gradebook.studentbook">ControlType</a>&nbsp;controlType,
+ int&nbsp;grade,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html" title="class or interface in java.time" class="external-link">LocalDate</a>&nbsp;date)</span></div>
+<div class="block">Convenience overload to add an attempt without manually creating key and attempt objects.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>subjectName</code> - subject name</dd>
+<dd><code>controlType</code> - control type</dd>
+<dd><code>grade</code> - received grade</dd>
+<dd><code>date</code> - date of the attempt</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getSubjects()">
+<h3>getSubjects</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="subject/Subject.html" title="class in nsu.lab.gradebook.studentbook.subject">Subject</a>&gt;</span>&nbsp;<span class="element-name">getSubjects</span>()</div>
+<div class="block">Gets an unmodifiable collection of subjects in this semester.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>list of academic records</dd>
+<dd>collection of subjects</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getSubject(nsu.lab.gradebook.studentbook.subject.SubjectKey)">
+<h3>getSubject</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="subject/Subject.html" title="class in nsu.lab.gradebook.studentbook.subject">Subject</a></span>&nbsp;<span class="element-name">getSubject</span><wbr><span class="parameters">(<a href="subject/SubjectKey.html" title="class in nsu.lab.gradebook.studentbook.subject">SubjectKey</a>&nbsp;key)</span></div>
+<div class="block">Finds a subject in this semester by its key.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - subject identifier</dd>
+<dt>Returns:</dt>
+<dd>subject if present, or null if not found</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getGradeStats()">
+<h3>getGradeStats</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Semester.GradeStats.html" title="class in nsu.lab.gradebook.studentbook">Semester.GradeStats</a></span>&nbsp;<span class="element-name">getGradeStats</span>()</div>
+<div class="block">Collects sum and count of last positive grades for all graded subjects in one pass.
+ Failed subjects (without positive attempts) are excluded.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>grade statistics for this semester</dd>
 </dl>
 </section>
 </li>
@@ -219,10 +309,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="hasNoExamThrees()">
 <h3>hasNoExamThrees</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasNoExamThrees</span>()</div>
-<div class="block">Checks if there are no grades equal to 3 or lower for exams.</div>
+<div class="block">Checks if all exams in this semester are passed with a grade higher than 3.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>true if no exam grade is 3 or below, false otherwise</dd>
+<dd>true if there are no failed exams or exams with grade 3, false otherwise</dd>
 </dl>
 </section>
 </li>
@@ -230,10 +320,32 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="isAllExcellent()">
 <h3>isAllExcellent</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAllExcellent</span>()</div>
-<div class="block">Checks if all graded records in this semester have excellent grade (5).</div>
+<div class="block">Checks if all subjects in this semester are passed and all graded ones are 5.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>true if all graded records are 5, false if empty or has non-5 grades</dd>
+<dd>true if semester is non-empty, has no failed subjects, and all graded are 5</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasNonExcellentThesis()">
+<h3>hasNonExcellentThesis</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasNonExcellentThesis</span>()</div>
+<div class="block">Checks if the thesis defense in this semester was failed or graded below 5.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true if thesis defense exists and is not excellent</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getDiplomaGrades()">
+<h3>getDiplomaGrades</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">getDiplomaGrades</span>()</div>
+<div class="block">Returns map of subject names to their last positive grades for diploma-included subjects.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>map of subject name to grade</dd>
 </dl>
 </section>
 </li>

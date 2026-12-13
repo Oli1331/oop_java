@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"nsu.lab.gradebook"},{"l":"nsu.lab.gradebook.person"},{"l":"nsu.lab.gradebook.studentbook"}];updateSearchResults();
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"nsu.lab.gradebook"},{"l":"nsu.lab.gradebook.person"},{"l":"nsu.lab.gradebook.studentbook"},{"l":"nsu.lab.gradebook.studentbook.subject"}];updateSearchResults();
