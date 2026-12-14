@@ -1,12 +1,17 @@
 package nsu.lab.gradebook.studentbook.subject;
 
-import nsu.lab.gradebook.studentbook.ControlType;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+import nsu.lab.gradebook.studentbook.ControlType;
+
+
+/**
+ * subject
+ */
 public class Subject {
     private final ControlType controlType;
     private final String name;
@@ -22,9 +27,7 @@ public class Subject {
         Objects.requireNonNull(attempt, "Attempt must not be null");
         attempts.add(attempt);
 
-        if (isPositive(attempt.grade())
-                && (lastPositiveAttempt == null
-                || !attempt.date().isBefore(lastPositiveAttempt.date()))) {
+        if (isPositive(attempt.grade()) && (lastPositiveAttempt == null || !attempt.date().isBefore(lastPositiveAttempt.date()))) {
             lastPositiveAttempt = attempt;
         }
     }
