@@ -3,6 +3,7 @@ package nsu.lab.markdown.entity;
 import java.util.ArrayList;
 import java.util.Objects;
 
+/** An unordered Markdown list. */
 public class List extends Element {
     java.util.List<Element> items;
 
@@ -12,7 +13,9 @@ public class List extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
@@ -37,6 +40,7 @@ public class List extends Element {
         return Objects.hashCode(items);
     }
 
+    /** Builds an unordered list. */
     public static class Builder {
         java.util.List<Element> elements = new ArrayList<>();
 

@@ -2,6 +2,7 @@ package nsu.lab.markdown.entity;
 
 import java.util.Objects;
 
+/** An image with alternative text. */
 public class Image extends Element {
     private final String alternativeText;
     private final String pathToImage;
@@ -20,7 +21,8 @@ public class Image extends Element {
             return false;
         }
         Image image = (Image) o;
-        return Objects.equals(alternativeText, image.alternativeText) && Objects.equals(pathToImage, image.pathToImage);
+        return Objects.equals(alternativeText, image.alternativeText)
+                && Objects.equals(pathToImage, image.pathToImage);
     }
 
     @Override

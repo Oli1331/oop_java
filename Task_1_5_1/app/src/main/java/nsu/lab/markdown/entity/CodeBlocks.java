@@ -2,6 +2,7 @@ package nsu.lab.markdown.entity;
 
 import java.util.Objects;
 
+/** A fenced code block with an optional language. */
 public class CodeBlocks extends Element {
     private final String code;
     private final String language;
@@ -13,9 +14,7 @@ public class CodeBlocks extends Element {
 
     @Override
     public String toString() {
-        return "```" + language + '\n' +
-                code + '\n' +
-                "```";
+        return "```" + language + '\n' + code + "```";
     }
 
     @Override
@@ -35,17 +34,18 @@ public class CodeBlocks extends Element {
         return Objects.hash(code, language);
     }
 
+    /** Builds a fenced code block line by line. */
     public static class Builder {
-        private StringBuilder code;
-        private String language;
+        private final StringBuilder code = new StringBuilder();
+        private String language = "";
 
         public Builder withLanguage(String lang) {
-            language = lang;
+            language = Objects.toString(lang, "");
             return this;
         }
 
         public Builder addLine(String line) {
-            code.append(line);
+            code.append(line).append('\n');
             return this;
         }
 

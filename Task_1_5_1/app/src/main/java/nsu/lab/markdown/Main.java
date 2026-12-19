@@ -6,7 +6,9 @@ import nsu.lab.markdown.entity.Table;
 import nsu.lab.markdown.entity.Task;
 import nsu.lab.markdown.entity.Text;
 
+/** Demonstrates Markdown generation. */
 public class Main {
+    /** Prints an example table and list. */
     public static void main(String[] args) {
         Table.Builder tableBuilder = new Table.Builder()
                 .withAlignments(Table.ALIGN_RIGHT, Table.ALIGN_LEFT)
@@ -22,8 +24,11 @@ public class Main {
         }
         System.out.println(tableBuilder.build());
 
-        List list =
-                new List.Builder().addElement(new Text.Bold("FIRST")).addElement(new Text.Crossed("SECOND")).addElement(new Task("Third", true)).build();
+        List list = new List.Builder()
+                .addElement(new Text.Bold("FIRST"))
+                .addElement(new Text.Crossed("SECOND"))
+                .addElement(new Task("Third", true))
+                .build();
         System.out.println(list);
     }
 }

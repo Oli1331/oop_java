@@ -2,6 +2,7 @@ package nsu.lab.markdown.entity;
 
 import java.util.Objects;
 
+/** A link with a label and a destination. */
 public class Link extends Element {
     private final String alternativeText;
     private final String linkText;
@@ -20,7 +21,8 @@ public class Link extends Element {
             return false;
         }
         Link link = (Link) o;
-        return Objects.equals(alternativeText, link.alternativeText) && Objects.equals(linkText, link.linkText);
+        return Objects.equals(alternativeText, link.alternativeText)
+                && Objects.equals(linkText, link.linkText);
     }
 
     @Override
